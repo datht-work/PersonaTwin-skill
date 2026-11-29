@@ -26,6 +26,10 @@ Since PersonaTwin is an AI skill, how you run it depends on your environment:
 | `@dig-deeper` | Drill down (5-Whys) after `@momtest` finds a scratch to uncover the Root Pain. |
 | `@final-summary` | Consolidate data into a Strategic Dashboard (Drop segment A, target segment B). |
 | `@learning-log` | Post-interview learning log (grouped by theme, not by person). |
+| `@buying-committee` | Spawn 3 personas (User, CFO, CISO) to debate B2B product adoption. |
+| `@vs-competitor [name]` | Evaluate switching costs and data gravity against an incumbent competitor. |
+| `@price-test` | Test price sensitivity thresholds using Van Westendorp principles. |
+| `@roast-roadmap` | Rank roadmap features based on Desperation to Buy and eliminate vanity features. |
 
 ---
 
@@ -137,7 +141,7 @@ If your app isn't selling, run `@momtest` and pitch it exactly the way your Sale
 
 ## 🌏 Advanced Config: Conquering Cross-Border Markets (Regional Rules)
 
-PersonaTwin carries the DNA of **7 regions** and **6 industry verticals**. When bringing an existing app to a new country, set the Region to test international Product-Market Fit.
+PersonaTwin carries the DNA of **7 regions** and **10 industry verticals**. When bringing an existing app to a new country, set the Region to test international Product-Market Fit.
 
 | Region/Industry | Setup in Persona | Consequence when running `@momtest` |
 |---|---|---|

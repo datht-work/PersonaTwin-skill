@@ -26,6 +26,10 @@ Vì PersonaTwin là một AI skill, cách gọi lệnh sẽ phụ thuộc vào m
 | `@dig-deeper` | Đào sâu (5-Whys) sau khi `@momtest` tìm ra một vết xước để tìm Nỗi Đau Gốc. |
 | `@final-summary` | Chốt hạ Data thành Dashboard chiến lược (Bỏ đối tượng A, đánh đối tượng B). |
 | `@learning-log` | Nhật ký học hỏi sau phỏng vấn (gom theo tính năng, không theo người). |
+| `@buying-committee` | Sinh ra 3 Persona (User, CFO, CISO) tranh luận quyết định mua giải pháp B2B. |
+| `@vs-competitor [tên]` | Đánh giá chi phí chuyển đổi (Switching cost) và sức nặng dữ liệu so với đối thủ. |
+| `@price-test` | Kiểm tra ngưỡng nhạy cảm về giá theo mô hình Van Westendorp. |
+| `@roast-roadmap` | Xếp hạng tính năng theo mức độ khao khát mua và loại bỏ các tính năng phông bạt. |
 
 ---
 
@@ -137,7 +141,7 @@ Nếu App bạn ế, hãy chạy lệnh `@momtest` và pitch đúng câu mà đ�
 
 ## 🌏 Cấu hình Nâng cao: Đánh Chiếm Thị trường Mới (Regional Rules)
 
-PersonaTwin chứa bộ DNA của **7 khu vực** và **6 ngành** đặc thù. Khi bạn ném App hiện tại sang thị trường khác, hãy set Region để test Product-Market Fit quốc tế.
+PersonaTwin chứa bộ DNA của **7 khu vực** và **10 ngành** đặc thù. Khi bạn ném App hiện tại sang thị trường khác, hãy set Region để test Product-Market Fit quốc tế.
 
 | Vùng/Ngành | Setup trong Persona | Hệ quả khi chạy `@momtest` |
 |---|---|---|

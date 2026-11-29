@@ -110,7 +110,7 @@ Tương tác trực tiếp với PersonaTwin bên trong không gian làm việc 
 
 ### 2. Mô phỏng Đa Ngành & Phân Vùng Chuyên Sâu
 
-Test ngay sản phẩm trên 6 khối ngành (SaaS B2B, F&B, FinTech, v.v.) và được lót lớp bối cảnh địa phương (Ví dụ: SME Việt Nam chuộng Zalo, CISO của Mỹ đòi hỏi SOC2).
+Test ngay sản phẩm trên 10 khối ngành (SaaS B2B, F&B, FinTech, EdTech, Consumer App, Security, Y tế, Bất động sản, Logistics, Nông nghiệp) và được lót lớp bối cảnh của 7 khu vực địa phương (Việt Nam, Đông Nam Á, Mỹ, Châu Âu, Nhật/Hàn, LATAM, Châu Phi/Trung Đông).
 
 ### 3. Công Cụ Bắt Mạch "Cạm bẫy Product" (Anti-Pattern)
 

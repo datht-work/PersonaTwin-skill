@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.0.0] - 2026-04-17
+
+### Added
+
+- **Enterprise Evaluation Suite Commands** (`SKILL.md`, `knowledge/advanced_tactics.md`, `references/response_format.md`):
+  - `@buying-committee`: Spawns a 3-persona B2B syndicate (The User, The Economic Buyer / CFO, The Scrutinizer / CISO) to debate product adoption and gate deals.
+  - `@vs-competitor`: Evaluates switching friction, data gravity, contract lock-ins, and retraining downtime against an incumbent competitor.
+  - `@price-test`: Tests price sensitivity thresholds using Van Westendorp psychological anchors (Too Expensive, Expensive/Fair, Bargain, Too Cheap).
+  - `@roast-roadmap`: Brutally ranks roadmap items by "Desperation to Buy", flags vanity features, and identifies the single true Revenue Driver.
+- **PersonaTwin CLI (`cli/`)**: Added `personatwin` CLI executable (`cli/bin/personatwin.js`, `cli/src/index.js`) supporting OpenAI and Anthropic providers and dynamic vertical knowledge bundles.
+- **Vertical Knowledge Bundles (`knowledge/bundles/`, `references/bundle-manifest.md`)**: Modular domain bundles for `saas-b2b`, `fnb`, and `fintech`.
+- **Enterprise & Security Documentation**: Added `SECURITY.md`, `docs/enterprise-deployment.md`, and `.github/copilot-instructions.md`.
+- **Automated Prompt Drift & Release Workflows**: Added `.github/workflows/prompt-drift.yml` and `.github/workflows/release.yml`, plus replica sync verification in `.github/workflows/ci.yml`.
+
+### Changed
+
+- **`SKILL.md` & `.agents/skills/personatwin/SKILL.md`**: Embedded all 10 industry verticals, 7 regional contexts, and 4 advanced tactical commands into the self-contained agent specification. Updated Mermaid workflow diagram to cover all commands.
+- **`README.md`, `README-vi.md`, `USER_GUIDE.md`, `USER_GUIDE-vi.md`**: Expanded command tables, added Playbook 3 (Advanced Enterprise & Strategy Testing), and updated counts to 10 industry verticals and 7 regional contexts.
+- **`tests/promptfooconfig.yaml` & `tests/cases/momtest-golden.yaml`**: Extracted reusable global prompt definitions with explicit variable bindings (`{{idea}}`, `{{input}}`).
+
 ## [3.0.0] - 2026-04-01
 
 ### Added

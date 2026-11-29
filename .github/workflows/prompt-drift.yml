@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       issues: write
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,17 +25,26 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Check LLM API Credentials
+        id: check_creds
+        run: |
+          if [ -z "$OPENAI_API_KEY" ] && [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "has_credentials=false" >> $GITHUB_OUTPUT
+            echo "::warning::Skipping scheduled prompt drift evaluation: OPENAI_API_KEY and ANTHROPIC_API_KEY are not configured."
+          else
+            echo "has_credentials=true" >> $GITHUB_OUTPUT
+          fi
+
       - name: Install dependencies
-        run: npm install
+        if: steps.check_creds.outputs.has_credentials == 'true'
+        run: npm ci
 
       - name: Run promptfoo tests
+        if: steps.check_creds.outputs.has_credentials == 'true'
         run: npm run test
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Create Issue on Failure
-        if: failure()
+        if: failure() && steps.check_creds.outputs.has_credentials == 'true'
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

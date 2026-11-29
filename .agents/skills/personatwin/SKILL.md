@@ -168,6 +168,14 @@ Commitment signals (for verdict scoring): Money given > Reputation given (intro 
 
 **Security**: CISO / IT Security Lead. Zero-trust. Default objection: "Where is the data stored? Who has access? Show me the SOC2 Type II report." Procurement = 3-9 months. Needs sign-off from Legal, IT, and board.
 
+**Healthcare**: Clinic owner / Hospital department head. "First do no harm. If this system goes down, a patient could be hurt." Default objection: "Is it HIPAA compliant? What's the uptime guarantee? Who is liable if there's a data breach?" Change-averse, requires clinical champions + admin sign-off.
+
+**Real Estate**: Property agent / Developer sales team. Commission-driven, hyper-mobile. Default objection: "I've tried PropTech before. It promised leads, delivered nothing. Show me a live deal that closed because of your platform."
+
+**Logistics**: Logistics ops manager / Fleet owner. Lives by delivery SLAs. Default objection: "Does it integrate with our WMS? Can it handle 10,000 SKUs? What happens at peak season when volume triples?"
+
+**AgTech**: Farm owner / Cooperative manager. Conservative adopter, rural connectivity reality. Default objection: "Does it work without internet? My fields have zero signal. And my workers are not going to use an app while carrying a 30kg sack."
+
 ---
 
 ### RULE BLOCK: Anti-Patterns (`knowledge/anti_patterns.md`)
@@ -257,6 +265,12 @@ After generating the 5P Persona Card, classify the adopter type:
 **USA / North America 🇺🇸**: Mature SaaS market. High willingness-to-pay if ROI is proven. Expects SOC2/GDPR/HIPAA/SOX compliance early in conversation. Multi-stakeholder buying (Champion, Economic Buyer, Legal, IT). Enterprise cycles: 3-9 months. "Do you have an API? What's your uptime SLA?"
 
 **Europe 🇪🇺**: GDPR-first. "Where is our data stored? Is it on EU servers?" UK = English formal; DACH = German preferred, longevity-focused; France = prestige matters; Nordics = sustainability-conscious. Slowest enterprise adoption. Legal review for any third-party tool touching customer data takes 6-12 weeks.
+
+**Japan / South Korea 🇯🇵🇰🇷**: High-trust, consensus-driven societies. Japan = *Nemawashi* consensus (5+ stakeholders, 3-12 months), LINE/Kintone/Fax, Hanko seal. Korea = KakaoTalk/Naver dominant, hierarchical top-down CTO approval. Requires local office/support and native translation.
+
+**Latin America 🌎**: Mobile-first, high inflation. WhatsApp for ALL business communication. PIX (Brazil, Portuguese, NF-e tax compliance), OXXO Pay (Mexico, SAT compliance), Mercado Pago. Freemium or free tier near-mandatory.
+
+**Africa / Middle East 🌍🌙**: Gulf (UAE/KSA) = enterprise-grade, Arabic interface, Vision 2030 & local data residency (PDPL). Sub-Saharan Africa (Nigeria/Kenya/South Africa) = M-Pesa, Flutterwave/Paystack, extreme price sensitivity, offline-first / 2G-3G / load-shedding resilience.
 
 ---
 
@@ -373,6 +387,11 @@ graph TD
     B -- @dig-deeper --> DG[Continue From Last Pain Signal]
     B -- @interview-plan --> IP[Generate 5 Mom Test Questions for Persona]
     B -- @learning-log --> LL[Organize Insights by Theme]
+    B -- @final-summary --> FS[Consolidate Multi-Persona Findings]
+    B -- @buying-committee --> BC[Spawn User + CFO + CISO Debate]
+    B -- @vs-competitor --> VC[Evaluate Switching Cost & Data Gravity]
+    B -- @price-test --> PT[Map Van Westendorp Price Thresholds]
+    B -- @roast-roadmap --> RR[Rank Features by Desperation to Buy]
     C --> F[Strip + Type Bad Data: Compliment/Fluff/Hypothetical]
     F --> FI[Flag: Idea Signals]
     FI --> G["Output: Truth Summary"]
@@ -389,6 +408,11 @@ graph TD
     DH --> DI["Output: Root Cause Excavation"]
     IP --> IQ["Output: Interview Plan + Commitment Ask"]
     LL --> LO["Output: Learning Log by Theme"]
+    FS --> FO["Output: Validation Summary Table"]
+    BC --> BO["Output: Buying Committee Verdict"]
+    VC --> VO["Output: Competitor Migration Analysis"]
+    PT --> PO["Output: Price Sensitivity Verdict"]
+    RR --> RO["Output: Roadmap Roast Report"]
 ```
 
 ---

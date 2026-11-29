@@ -27,12 +27,12 @@ jobs:
 
       - name: Verify Replicas Sync
         run: |
-          diff_output=$(diff -rq --exclude=.git --exclude=.agents --exclude=.github --exclude=node_modules . ./.agents/skills/personatwin/ || true)
+          diff_output=$(diff -rq --exclude=.git --exclude=.agents --exclude=.github --exclude=node_modules --exclude=package-lock.json . ./.agents/skills/personatwin/ || true)
           if [ -n "$diff_output" ]; then
             echo "Error: The .agents/skills/personatwin directory is out of sync with the root directory."
             echo "Differences found:"
             echo "$diff_output"
-            echo "Please run 'rsync -av --exclude=.git --exclude=.github --exclude=.agents --exclude=node_modules ./ ./.agents/skills/personatwin/'"
+            echo "Please run 'npm run sync'"
             exit 1
           fi
 
@@ -43,6 +43,7 @@ jobs:
     needs: lint
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,14 +53,26 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Check LLM API Credentials
+        id: check_creds
+        run: |
+          if [ -z "$OPENAI_API_KEY" ] && [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "has_credentials=false" >> $GITHUB_OUTPUT
+            echo "::warning::Skipping live promptfoo evaluation: OPENAI_API_KEY and ANTHROPIC_API_KEY are not configured in repository secrets."
+          else
+            echo "has_credentials=true" >> $GITHUB_OUTPUT
+          fi
+
       - name: Install dependencies
-        run: npm install
+        if: steps.check_creds.outputs.has_credentials == 'true'
+        run: npm ci
 
       - name: Run prompt evaluation tests
+        if: steps.check_creds.outputs.has_credentials == 'true'
         run: npm run test
 
       - name: Upload test results
-        if: always()
+        if: always() && steps.check_creds.outputs.has_credentials == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: promptfoo-results

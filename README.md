@@ -138,7 +138,7 @@ Since PersonaTwin is an AI skill, you trigger commands right inside your AI envi
 
 ### 2. Multi-Market / Industry Personas
 
-Test your designs against 6 industry verticals (SaaS B2B, F&B, FinTech, etc.) layered over deep regional contexts (Vietnam's Zalo-first SMEs vs. USA's compliance-heavy enterprises).
+Test your designs against 10 industry verticals (SaaS B2B, F&B, FinTech, EdTech, Consumer App, Security, Healthcare, Real Estate, Logistics, AgTech) layered over 7 deep regional contexts (Vietnam, Southeast Asia, USA, Europe, Japan/Korea, LATAM, Africa/Middle East).
 
 ### 3. Anti-Pattern Detection for Teams
 

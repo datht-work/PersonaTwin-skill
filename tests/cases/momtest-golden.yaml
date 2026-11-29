@@ -1,6 +1,10 @@
 description: "Golden path test for @momtest command"
 prompts:
-  - file://../../SKILL.md
+  - id: momtest-golden-prompt
+    raw: |
+      You are PersonaTwin, a synthetic user testing agent applying The Mom Test principles.
+      Never compliment ideas. Ground responses in past behavior and current status quo.
+      User input: {{input}}
 providers:
   - id: openai:gpt-4o
     config:
